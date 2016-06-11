@@ -28,9 +28,9 @@ When the class is destroyed it checks if the file is open and if it is closes th
 ####bool load(const char* filename, const char* mode)
 Loads a file into the objects f_File structure. Remember it is really just an alias to the back end object.
 
-filename - contains the path to the file that will be opened
+* filename - contains the path to the file that will be opened
 
-mode - contains the mode to open the file in (i.e. "r", "w", etc.)
+* mode - contains the mode to open the file in (i.e. "r", "w", etc.)
 
 returns true if the file was successfully opened
 
@@ -48,11 +48,11 @@ returns false if there is not a file open
 ####bool read(char* buffer, int size, int numread)
 Reads data from an opened file.
 
-buffer - the buffer for the data from the file to be read to
+* buffer - the buffer for the data from the file to be read to
 
-size - the size to be read from the file
+* size - the size to be read from the file
 
-numread - the number of objects to be read
+* numread - the number of objects to be read
 
 returns true upon success
 
@@ -63,11 +63,11 @@ Note: this wraps the fread or the SDL_RWread functions
 ####bool write(char* buffer, int size, int numwrite)
 Writes data to the opened file.
 
-buffer - contains the content to be written to the file
+* buffer - contains the content to be written to the file
 
-size - the of the buffer
+* size - the of the buffer
 
-numwrite - the number of objects to be written
+* numwrite - the number of objects to be written
 
 returns true upon success
 
@@ -88,8 +88,15 @@ Note: this wraps the SDL_RWclose or fseek and ftell functions
 ####f_File* getFilePtr()
 Returns a pointer to the file in the form of a f_File. It is highly recommend that you use the f_File alias as it refers to either FILE or SDL_RWops depending on what back end you are using.
 
+####const char* getError()
+Returns an error if any has occured.
+
+Note: Wraps the SDL_GetError() function
+
+Note: With stdio.h this currently just returns NULL
+
 ##Example Usage
-The following code has next to none error checking that occurs so keep in mind that when you actually use the class that it is returning the expected values.
+The following compiled program takes one argument that is the file to be opened and prints its contents to the console. There is no error checking written into the following code and the way that the contents of the file are being read in is not necessarily the best way or the most efficient way to read in a file, but it is indeed a way to read in the contents.
 
 src/test/main.cpp
 ```c++
@@ -108,6 +115,7 @@ int main(int argc, char* argv[])
     file.close();
     std::cout << buffer << std::endl;
     delete[] buffer;
+    buffer = NULL;
   }
   else
   {
