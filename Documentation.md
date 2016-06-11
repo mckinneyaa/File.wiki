@@ -124,3 +124,11 @@ int main(int argc, char* argv[])
   return 0;
 }
 ```
+
+Note: this code will run with either back end so if you want to use the SDL_rwops.h just enable it.
+```c++
+...
+#define FILE_SDL
+#include <File.hpp>
+...
+```
